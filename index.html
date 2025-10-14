@@ -166,42 +166,128 @@
 <script>
 /* ===== DATA ===== */
 const DATASETS = {
-  Hero: ["a policeman","a doctor","a teacher","a farmer","a baker","a dog","a cat","a child","a princess","a king","a queen","a soldier","a thief","a superhero","a clown"],
-  Place: ["in a small village","in a busy city","in a castle","at school","in a hospital","at the market","at the zoo","in the forest","by the river","on a farm","in a shop","on a bus","at the station","at the park","in the mountains"],
-  Conflict: ["money gets stolen","someone is lost","a dog runs away","a cat gets stuck in a tree","a thief takes a bag","the king loses his crown","a house catches fire","a bicycle disappears","a car breaks down","the princess vanishes","a storm destroys the farm","the teacher loses a book","a soldier is in danger","a friend gets angry","the medicine goes missing"],
-  Complication: ["nobody believes the hero","the thief hides in the forest","the road is blocked","the rain starts","the hero feels afraid","the bag is very heavy","it gets dark quickly","the bridge is broken","the dog won’t listen","the horse runs too fast","the map is lost","the bus leaves","the crown is fake","everyone is tired and hungry","the fire spreads"],
-  Resolution: ["the money is found","the thief is caught","the child is safe","the dog returns","the cat climbs down","the house is saved","the bicycle is found","the car is fixed","the princess comes back","the king finds the crown","the farm is rebuilt","the book is found","the medicine is found","the friends make peace","everyone is happy"]
+  Hero: [
+    "a student","a parent","a classmate","a bus driver","a shop assistant",
+    "a nurse","a delivery courier","a cleaner","a security guard","a receptionist",
+    "a barista","a coach","a librarian","a neighbor","a tourist"
+  ],
+  Place: [
+    "at school","at the supermarket","on the tram","at the café","at the bus stop",
+    "in a small apartment","in an office","at the gym","at the library","in a parking lot",
+    "at the playground","in a block of flats","at the swimming pool","at the post office","on the sports field"
+  ],
+  Conflict: [
+    "the phone battery dies","the wallet goes missing","the bus leaves early","the keys are locked inside",
+    "the package arrives at the wrong address","the homework is not saved","the printer jams","the Wi-Fi stops working",
+    "someone gets stuck in the elevator","it starts to rain heavily","there is a long queue",
+    "the tram breaks down","the card doesn't work","a child gets lost","a bicycle is stolen"
+  ],
+  Complication: [
+    "there is no mobile signal","they have no cash","the nearest ATM is out of order","the shop is about to close",
+    "the only bus is full","the road is closed for construction","the teacher is absent","nobody answers the phone",
+    "the elevator is out of order","the only charger doesn't fit","the rain ruins the papers",
+    "the ID card was forgotten at home","everyone is in a hurry","there is a strike today","the dog is afraid of crowds"
+  ],
+  Resolution: [
+    "a neighbor offers help","a stranger returns the wallet","the driver waits a minute","someone shares a power bank",
+    "customer service fixes the issue","the package is redirected correctly","the homework is recovered",
+    "they catch the next tram","the spare key is found","the queue moves quickly",
+    "the rain stops","they reschedule and agree","the teacher gives an extension",
+    "the librarian finds the book","everyone apologizes and makes peace"
+  ]
 };
 
+
 // Emoji/icon for each possible result so the cube can match the pick
+
 const ICONS = {
   Hero: {
-    "a policeman":"👮","a doctor":"🧑‍⚕️","a teacher":"🧑‍🏫","a farmer":"👩‍🌾","a baker":"🧑‍🍳",
-    "a dog":"🐶","a cat":"🐱","a child":"🧒","a princess":"👸","a king":"🤴",
-    "a queen":"👑","a soldier":"🪖","a thief":"🦹","a superhero":"🦸","a clown":"🤡"
+    "a student":"🧑‍🎓",
+    "a parent":"👪",
+    "a classmate":"🧑‍🤝‍🧑",
+    "a bus driver":"🚌",
+    "a shop assistant":"🛒",
+    "a nurse":"🧑‍⚕️",
+    "a delivery courier":"📦",
+    "a cleaner":"🧹",
+    "a security guard":"🛡️",
+    "a receptionist":"☎️",
+    "a barista":"☕️",
+    "a coach":"🧑‍🏫",
+    "a librarian":"📚",
+    "a neighbor":"🏘️",
+    "a tourist":"🧳"
   },
   Place: {
-    "in a small village":"🏘️","in a busy city":"🏙️","in a castle":"🏰","at school":"🏫","in a hospital":"🏥",
-    "at the market":"🛒","at the zoo":"🦒","in the forest":"🌲","by the river":"🏞️","on a farm":"🚜",
-    "in a shop":"🏪","on a bus":"🚌","at the station":"🚉","at the park":"🌳","in the mountains":"🏔️"
+    "at school":"🏫",
+    "at the supermarket":"🛒",
+    "on the tram":"🚋",
+    "at the café":"☕️",
+    "at the bus stop":"🚏",
+    "in a small apartment":"🏠",
+    "in an office":"🏢",
+    "at the gym":"🏋️",
+    "at the library":"📚",
+    "in a parking lot":"🅿️",
+    "at the playground":"🛝",
+    "in a block of flats":"🏙️",
+    "at the swimming pool":"🏊",
+    "at the post office":"📮",
+    "on the sports field":"⚽️"
   },
   Conflict: {
-    "money gets stolen":"💸","someone is lost":"🧭","a dog runs away":"🐕","a cat gets stuck in a tree":"🐱",
-    "a thief takes a bag":"👜","the king loses his crown":"👑","a house catches fire":"🏠🔥","a bicycle disappears":"🚲",
-    "a car breaks down":"🚗","the princess vanishes":"👸","a storm destroys the farm":"⛈️","the teacher loses a book":"📚",
-    "a soldier is in danger":"⚠️","a friend gets angry":"😠","the medicine goes missing":"💊"
+    "the phone battery dies":"🔋",
+    "the wallet goes missing":"👛",
+    "the bus leaves early":"🚌",
+    "the keys are locked inside":"🔑",
+    "the package arrives at the wrong address":"📦",
+    "the homework is not saved":"💾",
+    "the printer jams":"🖨️",
+    "the Wi-Fi stops working":"📶",
+    "someone gets stuck in the elevator":"🛗",
+    "it starts to rain heavily":"🌧️",
+    "there is a long queue":"🧍",
+    "the tram breaks down":"🚋",
+    "the card doesn't work":"💳",
+    "a child gets lost":"🧒",
+    "a bicycle is stolen":"🚲"
   },
   Complication: {
-    "nobody believes the hero":"🙈","the thief hides in the forest":"🌲","the road is blocked":"⛔","the rain starts":"🌧️","the hero feels afraid":"😨",
-    "the bag is very heavy":"🎒","it gets dark quickly":"🌑","the bridge is broken":"🌉","the dog won’t listen":"🐶","the horse runs too fast":"🐎",
-    "the map is lost":"🗺️","the bus leaves":"🚌","the crown is fake":"🎭","everyone is tired and hungry":"😴","the fire spreads":"🔥"
+    "there is no mobile signal":"📵",
+    "they have no cash":"💵",
+    "the nearest ATM is out of order":"🏧",
+    "the shop is about to close":"🕔",
+    "the only bus is full":"🚌",
+    "the road is closed for construction":"🚧",
+    "the teacher is absent":"🧑‍🏫",
+    "nobody answers the phone":"📞",
+    "the elevator is out of order":"🛗",
+    "the only charger doesn't fit":"🔌",
+    "the rain ruins the papers":"📄",
+    "the ID card was forgotten at home":"🆔",
+    "everyone is in a hurry":"🏃",
+    "there is a strike today":"✊",
+    "the dog is afraid of crowds":"🐶"
   },
   Resolution: {
-    "the money is found":"💵","the thief is caught":"🔒","the child is safe":"🧒","the dog returns":"🐶","the cat climbs down":"🐱",
-    "the house is saved":"🏠","the bicycle is found":"🚲","the car is fixed":"🔧","the princess comes back":"👸","the king finds the crown":"👑",
-    "the farm is rebuilt":"🚜","the book is found":"📖","the medicine is found":"💊","the friends make peace":"🤝","everyone is happy":"😄"
+    "a neighbor offers help":"🤝",
+    "a stranger returns the wallet":"👛",
+    "the driver waits a minute":"⏱️",
+    "someone shares a power bank":"🔋",
+    "customer service fixes the issue":"🛠️",
+    "the package is redirected correctly":"📦",
+    "the homework is recovered":"💾",
+    "they catch the next tram":"🚋",
+    "the spare key is found":"🗝️",
+    "the queue moves quickly":"🏃",
+    "the rain stops":"🌤️",
+    "they reschedule and agree":"📅",
+    "the teacher gives an extension":"🧑‍🏫",
+    "the librarian finds the book":"📚",
+    "everyone apologizes and makes peace":"🤝"
   }
 };
+
 
 const HELP_TEXT = {
   Hero:["The story is about …","The main character is …","At the beginning, we meet …"],
